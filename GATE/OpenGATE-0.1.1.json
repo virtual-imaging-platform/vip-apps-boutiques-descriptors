@@ -4,9 +4,9 @@
     "container-image": {
         "image": "docker.io/tbaudier/opengate_vip:0.1.1",
         "type": "singularity",
-	  "container-opts": [
-      "--fakeroot"
-    ]
+		"container-opts": [
+			"--fakeroot"
+		]
     },
     "tool-version": "0.1.1",
     "command-line": "/opt/python/cp312-cp312/lib/python3.12/site-packages/opengate/tests/src/advanced_tests/linacs/run_linac_test.sh && echo [NBJOBS] && tar -czvf [RESULTS] /opt/python/cp312-cp312/lib/python3.12/site-packages/opengate/tests/src/advanced_tests/linacs/output",
