@@ -1,0 +1,73 @@
+{
+  "name": "FSL-MRS-preproc",
+  "tool-version": "2.5.0",
+  "author": "The University of Oxford",
+  "tool-doi": "10.1002/mrm.28630",
+  "description": "FSL-MRS complete non-edited SVS Preprocessing",
+  "command-line": "fsl_mrs_preproc [SIGNAL_FILE] [REFERENCE_FILE] --output output --report && mrs_tools vis output/[OUTPUT_SIGNAL] --save output/[OUTPUT_SIGNAL_PLOT] && chmod +r output/* && mv output/* . && rm -rf output",
+  "container-image": {
+    "image": "covid.creatis.insa-lyon.fr/vip-support/fsl-mrs:2.5.0",
+    "type": "docker"
+  },
+  "schema-version": "0.5",
+  "inputs": [
+    {
+      "id": "data_file",
+      "name": "Data file",
+      "type": "File",
+      "description": "Input NIfTI-MRS file to be pre-processed (.nii or .nii.gz)",
+      "value-key": "[SIGNAL_FILE]",
+      "list": false,
+      "optional": false,
+      "command-line-flag": "--data"
+    },
+    {
+      "id": "reference_file",
+      "name": "Reference file",
+      "type": "File",
+      "description": "Input NIfTI-MRS reference non-water suppressed file (.nii or .nii.gz)",
+      "value-key": "[REFERENCE_FILE]",
+      "list": false,
+      "optional": false,
+      "command-line-flag": "--reference"
+    }
+  ],
+  "output-files": [
+    {
+      "description": "Preprocessed signal result",
+      "id": "output_signal",
+      "list": false,
+      "name": "Output signal file",
+      "value-key": "[OUTPUT_SIGNAL]",
+      "path-template": "metab.nii.gz"
+    },
+    {
+      "description": "Preprocessed reference signal result",
+      "id": "output_reference",
+      "list": false,
+      "name": "Output reference file",
+      "path-template": "wref.nii.gz"
+    },
+    {
+      "description": "FSL-MRS preprocessing report static HTML file",
+      "id": "output_report",
+      "list": false,
+      "name": "Output report file",
+      "path-template": "mergedReports.html"
+    },
+    {
+      "description": "Preprocessed signal plot result ",
+      "id": "output_signal_plot",
+      "list": false,
+      "name": "Preprocessed signal plot result",
+      "value-key": "[OUTPUT_SIGNAL_PLOT]",
+      "path-template": "metab.png"
+    }
+  ],
+  "custom": {
+    "vip:dot": [
+      "data_file",
+      "reference_file"
+    ]
+  }
+}
