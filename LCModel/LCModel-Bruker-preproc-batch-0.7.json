@@ -140,7 +140,6 @@
     "vip:dot": [
       "data_archive",
       "outname",
-      "control_file",
       "zipped_folder"
     ]
   }
