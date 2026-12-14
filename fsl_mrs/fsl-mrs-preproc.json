@@ -4,11 +4,17 @@
   "author": "The University of Oxford",
   "tool-doi": "10.1002/mrm.28630",
   "description": "FSL-MRS complete non-edited SVS Preprocessing",
-  "command-line": "fsl_mrs_preproc [SIGNAL_FILE] [REFERENCE_FILE] --output output --report && mrs_tools vis output/[OUTPUT_SIGNAL] --save output/[OUTPUT_SIGNAL_PLOT] && chmod +r output/* && mv output/* . && rm -rf output",
+  "command-line": "export PATH=$FSL_ENV_BIN:$PATH && fsl_mrs_preproc [SIGNAL_FILE] [REFERENCE_FILE] --output output --report && mrs_tools vis output/[OUTPUT_SIGNAL] --save output/[OUTPUT_SIGNAL_PLOT] && chmod +r output/* && mv output/* . && rm -rf output",
   "container-image": {
-    "image": "covid.creatis.insa-lyon.fr/vip-support/fsl-mrs:2.5.0",
+    "image": "hub.creatis.insa-lyon.fr/vip-shared/fsl-mrs:2.5.0",
     "type": "docker"
   },
+  "environment-variables": [
+    {
+      "name": "FSL_ENV_BIN",
+      "value": "/opt/conda/envs/fsl_mrs/bin"
+    }
+  ],
   "schema-version": "0.5",
   "inputs": [
     {

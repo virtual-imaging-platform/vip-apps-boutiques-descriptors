@@ -5,7 +5,7 @@
   "description": "MR spectrosocpy signal quantification software. More details available on https://s-provencher.com/lcmodel.shtml",
   "command-line": "unzip -j [ZIP_BASIS] -d basis && bash /run_lcmodel.sh [CTRL_FILE] [SIGNAL_FILE] basis [OUTNAME] && tar -czvf [OUTNAME].tar.gz [OUTNAME]_* && rm -rf basis",
   "container-image": {
-    "image": "covid.creatis.insa-lyon.fr/vip-support/lcmodel:0.3",
+    "image": "hub.creatis.insa-lyon.fr/vip-shared/lcmodel:0.3",
     "type": "docker"
   },
   "schema-version": "0.5",

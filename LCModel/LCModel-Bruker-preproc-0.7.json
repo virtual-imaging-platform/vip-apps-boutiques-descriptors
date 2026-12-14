@@ -3,14 +3,14 @@
   "tool-version": "0.7",
   "author": "Stephen Provencher / Denis Grenier / Théotime Ferh--Delude",
   "description": "MR spectrosocpy signal quantification software. More details available on https://s-provencher.com/lcmodel.shtml",
-  "command-line": "unzip -j [ZIP_BASIS] -d basis && python3 /bruker-spectro-processing-pipeline/vip_prepro.py [FIDFILE] [ACQPFILE] [METHODFILE] [REFSCANFILE] [RAWJOB0FILE] [PPM_R] [PPM_A] [NOISE_R] [DISPLAY_R] [MEAN_LW] [STDEV_LW] [STDEV_FR] [MV_AV] --outname [OUTNAME] --outpath ./ && echo \"Preprocessing finished, listing files and launching LCModel\" && ls && bash /run_lcmodel.sh [CTRL_FILE] [PASTIS_RAW] basis [OUTNAME]_pastis_lcmodel && bash /run_lcmodel.sh [CTRL_FILE] [BRUKER_RAW] basis [OUTNAME]_bruker_lcmodel && tar -czvf [OUTNAME]_pastis_lcmodel.tar.gz [OUTNAME]_pastis_lcmodel_* && tar -czvf [OUTNAME]_bruker_lcmodel.tar.gz [OUTNAME]_bruker_lcmodel_* && rm -rf basis",
+  "command-line": "unzip -j [ZIP_BASIS] -d basis && /bruker-spectro-processing-pipeline/.venv/bin/python /bruker-spectro-processing-pipeline/vip_prepro.py [FIDFILE] [ACQPFILE] [METHODFILE] [REFSCANFILE] [RAWJOB0FILE] [PPM_R] [PPM_A] [NOISE_R] [DISPLAY_R] [MEAN_LW] [STDEV_LW] [STDEV_FR] [MV_AV] --outname [OUTNAME] --outpath ./ && echo \"Preprocessing finished, listing files and launching LCModel\" && ls && bash /run_lcmodel.sh [CTRL_FILE] [PASTIS_RAW] basis [OUTNAME]_pastis_lcmodel && bash /run_lcmodel.sh [CTRL_FILE] [BRUKER_RAW] basis [OUTNAME]_bruker_lcmodel && tar -czvf [OUTNAME]_pastis_lcmodel.tar.gz [OUTNAME]_pastis_lcmodel_* && tar -czvf [OUTNAME]_bruker_lcmodel.tar.gz [OUTNAME]_bruker_lcmodel_* && rm -rf basis",
   "container-image": {
-    "image": "covid.creatis.insa-lyon.fr/vip-support/preproc_lcmodel:0.7",
+    "image": "hub.creatis.insa-lyon.fr/vip-shared/preproc_lcmodel:0.7",
     "type": "docker"
   },
   "schema-version": "0.5",
   "inputs": [
-        {
+    {
       "id": "fid",
       "name": "fid",
       "type": "File",
