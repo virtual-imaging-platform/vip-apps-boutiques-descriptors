@@ -2,12 +2,12 @@
   "name": "CQUESTwithBruker-preproc",
   "tool-version": "0.6.1",
   "container-image": {
-    "image": "covid.creatis.insa-lyon.fr/vip-support/preproc_cquest:0.6.1",
+    "image": "hub.creatis.insa-lyon.fr/vip-shared/preproc_cquest:0.6.1",
     "type": "docker"
   },
   "author": "Hélène RATINEY / Denis Grenier / Théotime Ferh--Delude",
   "description": "Proprocessing pipeline for spectroscopy signals acquired on a Brucker MRI followed by cQuest MR spectrosocpy signal quantification software.<br />",
-  "command-line": "unzip -j [ZIP_BASIS] -d basis && met=$(find basis -name Cr* -print -quit); : \"${met:?Creatine metabolite not found}\" && python3 /bruker-spectro-processing-pipeline/vip_prepro.py [FIDFILE] [ACQPFILE] [METHODFILE] [REFSCANFILE] [RAWJOB0FILE] [PPM_R] [PPM_A] [NOISE_R] [DISPLAY_R] [MEAN_LW] [STDEV_LW] [STDEV_FR] [MV_AV] --metabolite \"$met\" --outname [OUTNAME] --outpath ./ && echo \"Preprocessing finished, listing files and launching cQuest\" && ls && /run_cquest.sh [PARAM_FILE] [BRUKER_MRUI] [PASTIS_MRUI] && python3 /plot_cquest_result.py -i . -o . -m basis && rm -rf basis",
+  "command-line": "unzip -j [ZIP_BASIS] -d basis && met=$(find basis -name Cr* -print -quit); : \"${met:?Creatine metabolite not found}\" && python3 /bruker-spectro-processing-pipeline/vip_prepro.py [FIDFILE] [ACQPFILE] [METHODFILE] [REFSCANFILE] [RAWJOB0FILE] [PPM_R] [PPM_A] [NOISE_R] [DISPLAY_R] [MEAN_LW] [STDEV_LW] [STDEV_FR] [MV_AV] --metabolite \"$met\" --outname [OUTNAME] --outpath ./ && echo \"Preprocessing finished, listing files and launching cQuest\" && ls && /run_cquest.sh [PARAM_FILE] basis [BRUKER_MRUI] [PASTIS_MRUI] && python3 /plot_cquest_result.py -i . -o . -m basis && rm -rf basis",
   "schema-version": "0.5",
   "inputs": [
     {
